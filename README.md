@@ -50,6 +50,12 @@ do
     "$f"
 done
 ```
+
+**Ensure the system is using Xcode CommandLineTool** to resolve libc++ C-compatibility headers
+```zsh
+sudo xcode-select --switch /Library/Developer/CommandLineTools
+```
+
 (Re-apply after any `brew upgrade`/`reinstall` of itk.)
 
 ## 1. Build SlicerExecutionModel (SEM)
