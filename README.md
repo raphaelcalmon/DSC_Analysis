@@ -65,7 +65,8 @@ git clone https://github.com/Slicer/SlicerExecutionModel.git
 cd SlicerExecutionModel
 mkdir -p build && cd build
 cmake -DITK_DIR="$(brew --prefix itk)/lib/cmake/ITK-5.4" \
-      -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" ..
+      -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" \
+      ..
 make -j$(sysctl -n hw.ncpu)
 ```
 
