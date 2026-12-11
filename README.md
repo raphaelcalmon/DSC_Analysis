@@ -57,7 +57,7 @@ done
 ```zsh
 git clone https://github.com/Slicer/SlicerExecutionModel.git
 cd SlicerExecutionModel
-mkdir build && cd build
+mkdir -p build && cd build
 cmake -DITK_DIR="$(brew --prefix itk)/lib/cmake/ITK-5.4" \
       -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" ..
 make -j$(sysctl -n hw.ncpu)
@@ -68,10 +68,7 @@ make -j$(sysctl -n hw.ncpu)
 ```zsh
 git clone https://github.com/raphaelcalmon/DSC_Analysis.git
 cd DSC_Analysis
-mkdir build && cd build
-```
-
-```zsh
+mkdir -p build && cd build
 cmake \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" \
@@ -87,8 +84,12 @@ install
 sudo make install
 ```
 
+## 3. Dependencies issues
+When dependecies update and the build fails, check '/usr/local/lib' and '/opt/homebrew/lib' remove
+eventual stale files and rebuild 
 
-## 3. Prepare input data (DICOM → NRRD with required metadata)
+
+## 4. Prepare input data (DICOM → NRRD with required metadata)
 
 The tool needs a 4D volume tagged with per-frame timing, TE, and flip angle
 (`MultiVolume.*` fields) — a plain NIfTI/NRRD from a converter won't have these.
@@ -145,7 +146,7 @@ echo "DSCMRIAnalysis --usePopAif --outputCBF cbf.nii --outputAUC cbv.nii $in_fil
 echo "DSCMRIAnalysis --aifMask aif.nrrd --outputAUC aif.cbv.$seriestime.nii --outputCBF aif.cbf.$seriestime.nii $in_file\n"
 ```
 
-## 4. Run
+## 5. Run
 
 ```zsh
 DSC_Analysis/build/CLI/bin/DSCMRIAnalysis \
