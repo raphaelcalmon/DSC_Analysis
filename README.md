@@ -51,7 +51,7 @@ do
 done
 ```
 
-**Ensure the system is using Xcode CommandLineTool** to resolve libc++ C-compatibility headers
+###Ensure the system is using Xcode CommandLineTool to resolve libc++ C-compatibility headers
 ```zsh
 sudo xcode-select --switch /Library/Developer/CommandLineTools
 ```
