@@ -95,9 +95,15 @@ sudo make install
 When dependecies update and the build fails, check '/usr/local/lib' and '/opt/homebrew/lib' remove
 eventual stale files and rebuild 
 
+### To Rebuild the packages
+```zsh
+cd ~/GitHub/SlicerExecutionModel/build
+rm -rf CMakeCache.txt CMakeFiles
+cd ~/GitHub/DSC_Analysis/build
+rm -rf CMakeCache.txt CMakeFiles
+```
 
 ## 4. Prepare input data (DICOM → NRRD with required metadata)
-
 The tool needs a 4D volume tagged with per-frame timing, TE, and flip angle
 (`MultiVolume.*` fields) — a plain NIfTI/NRRD from a converter won't have these.
 
